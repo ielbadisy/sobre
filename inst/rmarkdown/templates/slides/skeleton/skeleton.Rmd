@@ -1,0 +1,235 @@
+---
+title: "Title of the talk"
+subtitle: "Subtitle"
+author: "Imad El Badisy"
+institute: "Mohammed VI Center for Research and Innovation (CM6RI), Rabat, Morocco"
+date: \today
+lang: en                       # fr for French
+bibliography: references.bib
+output: sobre::slides
+# Variables: delete the first # to change the default
+shorttitle: "Short title"      # footer
+logo: cm6ri                    # um6ss, a file, or delete the line for no logo
+# logoheight: 1.2cm
+# maincolor: "#185FAF"         # title of the talk, bullets, current section
+# titlecolor: "#1F6B3F"        # slide titles, key messages
+# blue: "#185FAF"              # \blue{}, blocks, diagrams
+# green: "#009900"
+# red: "#CC0000"
+# fonttheme: serif             # default for sans serif
+# fontsize: 11pt
+# aspectratio: 169             # 43 for old projectors
+# footer: true
+# outline: true                # outline before each section
+# outlinetitle: "Outline"
+# csl: other-style.csl         # Vancouver by default
+---
+
+```{r setup}
+library(survival)
+COL <- c("#185FAF", "#CC0000"); LAB <- c("Standard", "Test")
+fit <- survfit(Surv(time, status) ~ trt, veteran)
+km <- function(cex = 1.1) {
+  par(mar = c(4, 4.2, .5, .5), las = 1, bty = "l", cex = cex)
+  plot(fit, col = COL, lwd = 2.5, xlab = "Days since randomisation", ylab = "Survival probability")
+  legend("topright", LAB, col = COL, lwd = 2.5, bty = "n")
+}
+```
+
+# Introduction
+
+## The title states the message
+
+- One idea per slide
+- Short lines, few items
+- \blue{Blue}, \green{green} and \red{red} for the words that matter
+
+\takeaway{One sentence the audience should remember.}
+
+# Methods
+
+## One colour per symbol, from formula to numbers
+
+The Kaplan-Meier estimator^[Kaplan EL, Meier P. J Am Stat Assoc 1958;53:457--481.] of survival:
+
+$$\green{\hat S(t)} = \prod_{t_j \le t}\left(1 - \frac{\red{d_j}}{\blue{n_j}}\right)$$
+
+- \red{$d_j$: deaths} at time $t_j$
+- \blue{$n_j$: patients at risk} just before $t_j$
+- \green{$\hat S(t)$: probability of surviving} beyond $t$
+
+First death time, \red{3 deaths} among \blue{20 patients}:
+
+$$\green{\hat S(t_1)} = 1 - \frac{\red{3}}{\blue{20}} = \green{0.85}$$
+
+## Definition, assumption, example
+
+### Definition
+The hazard $\red{h(t)}$ is the instantaneous risk of death at time $t$ among those still alive.
+
+### Assumption {.alert}
+Censoring is independent of the risk of death.
+
+### Example {.example}
+With a constant hazard $\red{h}$, survival is $\green{S(t)} = e^{-\red{h}t}$.
+
+# Results
+
+## A figure fills the slide
+
+```{r}
+#| fig.cap: "Survival by treatment arm, veteran lung cancer trial."
+#| fig.height: 3
+km()
+```
+
+## Text on one side, figure on the other
+
+:::: {.columns align=center}
+::: {.column width="38%"}
+- What to look at first
+- What it means
+:::
+::: {.column width="60%"}
+```{r}
+#| fig.width: 5
+#| fig.height: 3.6
+km(1)
+```
+:::
+::::
+
+## A table keeps only the numbers discussed
+
+Median survival was estimated by the Kaplan-Meier method [@kaplan1958].^[Deaths from any cause; times in days.]
+
+```{r}
+s <- summary(fit)$table
+knitr::kable(data.frame(Arm = LAB, s[, c("records", "events", "median")]), row.names = FALSE, booktabs = TRUE,
+  digits = 0, col.names = c("Arm", "Patients", "Deaths", "Median survival (days)"),
+  caption = "Patients, deaths and median survival by arm.")
+```
+
+## Code and its output
+
+```{r}
+#| echo: true
+fit2 <- coxph(Surv(time, status) ~ trt + karno, veteran)
+round(summary(fit2)$conf.int[, -2], 2)
+```
+
+# Diagrams
+
+## Steps, with a way back
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[s/.style={hot, text width=2.35cm, minimum height=1.7cm}]
+  \foreach \t/\d [count=\k] in {Collect/what comes in, Check/who validates, Analyse/which method, Report/who receives it}
+    {\node[s] (n\k) at (3.5*\k,0) {\textbf{\t}\\[2pt]\scriptsize \d}; \node[num] at (n\k.north) {\k};}
+  \foreach \i/\j in {1/2,2/3,3/4} \draw[arr] (n\i) -- (n\j);
+  \draw[back] (n2.south) to[bend left=35] node[below, lab, text=cred] {error: correct} (n1.south);
+\end{tikzpicture}
+\vfill
+```
+
+## One source, two outcomes to compare
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[node distance=16mm]
+  \node[box] (d) {Study\\patients};
+  \node[hot, right=of d] (m) {\textbf{Model}};
+  \node[bad, text width=3.6cm, above right=3mm and 22mm of m] (a) {\textbf{Same patients}\\apparent performance};
+  \node[good, text width=3.6cm, below right=3mm and 22mm of m] (n) {\textbf{New patients}\\what matters};
+  \draw[arr] (d) -- node[above, lab] {fit} (m); \draw[arr] (m) -- (a.west); \draw[arr] (m) -- (n.west);
+  \draw[<->, thick, cred] (a) -- node[right, font=\small] {optimism} (n);
+\end{tikzpicture}
+\vfill
+```
+
+## Cross-validation: each part is tested once
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[x=13mm, y=-7.5mm]
+  \foreach \r in {1,...,5}{\node[font=\small, anchor=east] at (0.3,\r) {Round \r};
+    \foreach \c in {1,...,5}{\ifnum\r=\c \fill[cred] (\c-.45,\r-.38) rectangle (\c+.45,\r+.38);
+      \else \fill[cblue!25] (\c-.45,\r-.38) rectangle (\c+.45,\r+.38);\fi}}
+  \fill[cblue!25] (6.2,2.1) rectangle (6.6,2.7); \node[anchor=west, font=\small] at (6.7,2.4) {train};
+  \fill[cred] (6.2,3.3) rectangle (6.6,3.9); \node[anchor=west, font=\small] at (6.7,3.6) {test};
+\end{tikzpicture}
+\vfill
+```
+
+## Study selection (PRISMA)
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[node distance=4mm and 9mm, b/.style={box, font=\scriptsize, text width=5.4cm, inner sep=4.5pt}, side/.style={b, text width=4.4cm}]
+  \node[b] (id) {Records identified (n = 000)};
+  \node[b, below=of id] (sc) {Titles and abstracts screened (n = 000)};
+  \node[b, below=of sc] (so) {Full texts sought (n = 000)};
+  \node[b, below=of so] (as) {Full texts assessed (n = 000)};
+  \node[hot, font=\scriptsize, text width=5.4cm, below=of as] (in) {\textbf{Studies included (n = 00)}};
+  \node[side, right=of id] (e1) {Duplicates removed (n = 000)};
+  \node[side, right=of sc] (e2) {Excluded (n = 000)};
+  \node[side, right=of so] (e3) {Not retrieved (n = 00)};
+  \node[side, right=of as] (e4) {Excluded, with reasons (n = 00)};
+  \foreach \i/\j in {id/sc,sc/so,so/as,as/in,id/e1,sc/e2,so/e3,as/e4} \draw[arr] (\i) -- (\j);
+\end{tikzpicture}
+\vfill
+```
+
+## Timeline
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[x=1.9cm, y=0.75cm, font=\small]
+  \foreach \i in {0,...,4} \draw[black!20] (\i,0.6) -- (\i,-4.6);
+  \foreach \i in {1,...,4} \node[anchor=south, font=\small\bfseries] at (\i-0.5,0.6) {Year \i};
+  \foreach \s/\e/\r/\t/\c in {0/0.8/0/Protocol/cgray!60, 0.6/2.5/1/Data collection/cblue, 2/3/2/Analysis/cblue,
+    2.8/3.6/3/Writing/cgreen, 3.5/4/4/Dissemination/cgreen}
+    {\fill[\c, rounded corners=1.5pt] (\s,-\r-0.28) rectangle (\e,-\r+0.28); \node[anchor=east] at (-0.1,-\r) {\t};}
+  \draw[draw=cred, very thick] (2.5,0.5) -- (2.5,-4.6); \node[lab, text=cred, below] at (2.5,-4.6) {milestone};
+\end{tikzpicture}
+\vfill
+```
+
+## From the total to its parts
+
+```{=latex}
+\centering\vfill
+\begin{tikzpicture}[g/.style={box, text width=3.2cm}]
+  \node[fill=cblue, text=white, rounded corners=3pt, font=\small\bfseries, inner sep=8pt] (r) at (0,0) {Total: 00};
+  \node[hot, text width=3.2cm] (g1) at (4.3,1.3) {\textbf{Group A} \hfill 00};
+  \node[g] (g2) at (4.3,-0.3) {Group B \hfill 00};
+  \node[g] (g3) at (4.3,-1.5) {Group C \hfill 00};
+  \node[good, text width=3.2cm] (c1) at (9,1.9) {\textbf{Main subgroup} \hfill 00};
+  \node[g] (c2) at (9,0.7) {Other subgroup \hfill 00};
+  \foreach \i in {g1,g2,g3} \draw[thick, cgray] (r.east) -- ++(0.5,0) |- (\i.west);
+  \foreach \i in {c1,c2} \draw[thick, cgray] (g1.east) -- ++(0.4,0) |- (\i.west);
+\end{tikzpicture}
+\vfill
+```
+
+# Conclusion
+
+## Take-home messages
+
+1. First message
+2. Second message
+3. Third message
+
+\takeaway{\upshape\texttt{ielbadisy@cm6.ma} \quad\textperiodcentered\quad \texttt{elbadisyimad.com} \quad\textperiodcentered\quad \texttt{github.com/ielbadisy}}
+
+## References
+
+::: {#refs}
+:::
+
+\backup
+
+## Backup: details for questions
+
+Not counted in the page numbers.

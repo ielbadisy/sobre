@@ -1,0 +1,4 @@
+^\.[^/]*$
+^README\.Rmd$
+^.*\.Rcheck$
+^.*\.tar\.gz$

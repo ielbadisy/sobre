@@ -1,0 +1,65 @@
+% Look of the slides
+$common()$
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\AtBeginDocument{\logo{}} % pandoc puts the logo on every slide; ours is on the title page
+\setbeamersize{text margin left=1.4em, text margin right=1.4em}
+\setbeamercolor{structure}{fg=cmain}
+$if(footer)$
+% Footer: author, short title, page (no footer on the title page, no number on backup slides)
+\setbeamertemplate{footline}{\ifnum\insertframenumber>1\vspace{0.8em}
+  \hbox to \paperwidth{\scriptsize\color{cgray}\hspace{1.4em}\rlap{\insertshortauthor}\hfill{}$if(shorttitle)$$shorttitle$$else$\insertshorttitle$endif$\hfill{}
+    \llap{\ifnum\insertframenumber>\insertmainframenumber\else\insertframenumber\,/\,\insertmainframenumber\fi}\hspace{1.4em}}\vspace{0.6em}\fi}
+$else$
+\setbeamertemplate{footline}{}
+$endif$
+\setbeamercolor{frametitle}{fg=ctitle}
+\setbeamerfont{frametitle}{series=\bfseries, size=\Large}
+\setbeamertemplate{frametitle}{\vspace{0.45em}\centering\insertframetitle\par\vspace{0.3em}}
+\setbeamertemplate{itemize item}{\raise0.3ex\hbox{\small$$\bullet$$}}
+\setbeamertemplate{itemize subitem}{\raise0.2ex\hbox{\scriptsize$$\circ$$}}
+\setbeamercolor{itemize subitem}{fg=cgray}
+
+\setbeamertemplate{title page}{\vspace{1.2em}\begin{centering}
+  {\color{cmain}\bfseries\LARGE\inserttitle\par}
+  \ifx\insertsubtitle\empty\else\vspace{0.4em}{\color{cgray}\large\insertsubtitle\par}\fi
+  \vspace{0.3em}\textcolor{cgray}{\rule{0.45\textwidth}{0.4pt}}\par\vspace{0.6em}
+  {\normalsize\insertauthor\par}\vspace{0.4em}
+  {\small\color{cgray}\insertinstitute\par}\vspace{0.4em}
+  {\small\color{cgray}\insertdate\par}\vspace{0.6em}
+  $if(logo)$\includegraphics[height=$logoheight$]{$logo$}$endif$\par\end{centering}\vfill}
+
+% Footnotes: short bar, then near-black text
+\setbeamerfont{footnote}{size=\footnotesize}
+\setbeamercolor{footnote}{fg=black}
+\setbeamercolor{footnote mark}{fg=black}
+\renewcommand{\footnoterule}{\kern-3pt{\color{black}\hrule width 0.4\textwidth height 0.6pt}\kern 4pt}
+
+% Numbered captions
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\small}
+\setbeamerfont{caption name}{series=\bfseries}
+\setbeamercolor{caption name}{fg=black}
+
+% Blocks: ### heading, with {.alert} for red or {.example} for green
+\newcommand{\blk}[2]{\setbeamertemplate{block #1begin}{\par\vspace{0.9em}%
+    {\color{#2}\bfseries\insertblocktitle\par\nointerlineskip\vspace{0.3em}\hrule height 0.6pt}\vspace{0.4em}}
+  \setbeamertemplate{block #1end}{\par\vspace{0.4em}}}
+\blk{}{cblue}\blk{alerted }{cred}\blk{example }{cgreen}
+
+% References in black
+\setbeamercolor{bibliography entry author}{fg=black}
+\AtBeginDocument{\ifcsname CSLReferences\endcsname\AtBeginEnvironment{CSLReferences}{\hypersetup{hidelinks}\setbeamercolor{structure}{fg=black}\color{black}\small}\fi}
+
+% Section slides (# heading): the outline, current section in bold
+$if(outline)$
+\newcommand{\outlinename}{$if(outlinetitle)$$outlinetitle$$else$\ifdefstring{\languagename}{french}{Plan}{Outline}$endif$}
+\setbeamertemplate{section in toc}{{\color{cmain}\bfseries\inserttocsectionnumber.\ \inserttocsection}\par\vspace{0.6em}}
+\setbeamertemplate{section in toc shaded}{{\color{black!80}\inserttocsectionnumber.\ \inserttocsection}\par\vspace{0.6em}}
+\AtBeginSection[]{\begin{frame}{\outlinename}\large\tableofcontents[currentsection]\end{frame}}
+$endif$
+
+\newcommand{\takeaway}[1]{\par\vfill{\centering\color{ctitle}\bfseries#1\par}}
+% At the end of the last counted slide: the slides after it have no page number
+\newcommand{\backup}{\appendix}

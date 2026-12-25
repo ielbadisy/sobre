@@ -1,0 +1,26 @@
+% Shared by slides.tex and report.tex: colours, coloured maths, diagrams
+\usepackage{booktabs,etoolbox,tikz}
+\usetikzlibrary{babel,positioning,arrows.meta,calc}
+\definecolor{cblue}{HTML}{$blue$}
+\definecolor{cgreen}{HTML}{$green$}
+\definecolor{cred}{HTML}{$red$}
+\definecolor{ctitle}{HTML}{$titlecolor$}
+\definecolor{cmain}{HTML}{$maincolor$}
+\definecolor{cgray}{HTML}{333333}
+\definecolor{panel}{HTML}{F5F5F5}
+\newcommand{\blue}[1]{{\color{cblue}#1}}
+\newcommand{\green}[1]{{\color{cgreen}#1}}
+\newcommand{\red}[1]{{\color{cred}#1}}
+\newcommand{\gray}[1]{{\color{cgray}#1}}
+
+% Diagrams: box = neutral, hot/good/bad = blue/green/red, num = numbered badge
+\tikzset{
+  box/.style={draw=black!20, fill=panel, rounded corners=3pt, align=center, inner sep=6pt, font=\small},
+  hot/.style={box, draw=cblue, fill=cblue!10},
+  good/.style={box, draw=cgreen, fill=cgreen!8},
+  bad/.style={box, draw=cred, fill=cred!8},
+  num/.style={circle, fill=cblue, text=white, font=\scriptsize\bfseries, inner sep=2pt, minimum size=5mm},
+  lab/.style={font=\scriptsize, text=cgray, align=center},
+  arr/.style={-{Stealth[length=2.3mm]}, draw=cgray, thick},
+  back/.style={arr, draw=cred, dashed},
+}

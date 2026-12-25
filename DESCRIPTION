@@ -1,0 +1,16 @@
+Package: sobre
+Title: Sober Academic Slides and Documents for 'R Markdown'
+Version: 0.0.0.9000
+Authors@R: person("Imad", "El Badisy", email = "elbadisyimad@gmail.com", role = c("aut", "cre"))
+Description: Two 'R Markdown' output formats for academic work: slides() for
+    'Beamer' talks and report() for PDF documents. Colours, fonts, logo, footer
+    and outline are set by variables in the YAML header. Coloured maths,
+    coloured blocks and styles for 'TikZ' diagrams are shared by both formats.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: grDevices, rmarkdown, utils
+Suggests: knitr, survival, testthat (>= 3.0.0)
+SystemRequirements: pandoc (>= 2.12), LuaLaTeX
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3

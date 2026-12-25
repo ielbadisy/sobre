@@ -1,0 +1,86 @@
+---
+title: "Title of the document"
+subtitle: "Subtitle"
+author: "Imad El Badisy"
+date: \today
+lang: en                       # fr for French
+bibliography: references.bib
+output:
+  sobre::report:
+    toc: false                 # true for a long report
+# Variables: delete the first # to change the default
+# institute: "Affiliation"
+# shorttitle: "Running title"  # top of the pages after the first
+# footer: "Version 1"          # bottom left
+# logo: cm6ri                  # um6ss, or a file
+# logoheight: 1.2cm
+# maincolor: "#185FAF"         # links
+# titlecolor: "#1F1F1F"        # title and headings
+# blue: "#185FAF"              # \blue{}, diagrams
+# green: "#009900"
+# red: "#CC0000"
+# fontsize: 11pt
+# papersize: a4
+# margin: 2.5cm
+# documentclass: scrartcl      # scrreprt for chapters
+# linenumbers: true
+# watermark: DRAFT
+# csl: other-style.csl         # Vancouver by default
+---
+
+```{r setup}
+library(survival)
+COL <- c("#185FAF", "#CC0000"); LAB <- c("Standard", "Test")
+fit <- survfit(Surv(time, status) ~ trt, veteran)
+s <- summary(fit)$table
+```
+
+# Summary {.unnumbered}
+
+Two or three sentences: the question, the answer, what to do next.
+
+# Methods
+
+Survival was estimated with the Kaplan-Meier method [@kaplan1958]:
+
+\begin{equation}
+\green{\hat S(t)} = \prod_{t_j \le t}\left(1 - \frac{\red{d_j}}{\blue{n_j}}\right)
+\label{eq:km}
+\end{equation}
+
+where \red{$d_j$} is the number of events at time $t_j$ and \blue{$n_j$} the number of patients at risk just before.
+
+# Results
+
+Numbers are computed in the text: `r nrow(veteran)` patients and `r sum(veteran$status)` deaths.
+Figure \ref{fig:km} shows the curves from equation \eqref{eq:km} and Table \ref{tab:km} gives the medians.
+
+```{r km}
+#| fig.cap: "Survival by treatment arm."
+par(mar = c(4, 4.2, .5, .5), las = 1, bty = "l")
+plot(fit, col = COL, lwd = 2, xlab = "Days since randomisation", ylab = "Survival probability")
+legend("topright", LAB, col = COL, lwd = 2, bty = "n")
+```
+
+```{r km-table}
+knitr::kable(data.frame(LAB, s[, "records"], s[, "events"],
+  sprintf("%.0f (%.0f to %.0f)", s[, "median"], s[, "0.95LCL"], s[, "0.95UCL"])),
+  col.names = c("Arm", "Patients", "Deaths", "Median"), row.names = FALSE, align = "lrrr", booktabs = TRUE,
+  caption = "\\label{tab:km}Patients, deaths and median survival in days (95\\% CI).")
+```
+
+Code is shown only when it helps the reader:
+
+```{r}
+#| echo: true
+coxph(Surv(time, status) ~ trt + karno, veteran) |> summary() |> with(round(conf.int[, -2], 2))
+```
+
+# Conclusion
+
+One short paragraph.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,3 @@
+name: Academic PDF document (sobre)
+description: Academic PDF document, with colours, logo and footer set in the YAML header.
+create_dir: true

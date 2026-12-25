@@ -1,0 +1,39 @@
+% Look of the document
+$common()$
+
+$if(linenumbers)$
+\PassOptionsToPackage{mathlines}{lineno} % loaded by fvextra
+$endif$
+\usepackage{microtype,fvextra,graphicx}
+\fvset{breaklines=true} % long code lines wrap instead of leaving the page
+$if(geometry)$$else$
+\AtBeginDocument{\geometry{margin=$margin$}}
+$endif$
+\addtokomafont{disposition}{\rmfamily\color{ctitle}}
+\KOMAoptions{captions=tableheading}
+\addtokomafont{caption}{\small}
+\addtokomafont{captionlabel}{\bfseries}
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\addtokomafont{pagenumber}{\small\color{cgray}}
+\addtokomafont{pageheadfoot}{\small\normalshape\color{cgray}}
+\cfoot*{\pagemark}
+$if(shorttitle)$
+\ihead{$shorttitle$}
+$endif$
+$if(footer)$
+\ifoot*{$footer$}
+$endif$
+$if(logo)$
+\titlehead{\centering\includegraphics[height=$logoheight$]{$logo$}}
+$endif$
+$if(institute)$
+\publishers{\normalsize $for(institute)$$institute$$sep$\\$endfor$}
+$endif$
+$if(linenumbers)$
+\AtBeginDocument{\linenumbers} % in the preamble it breaks packages loaded later
+$endif$
+$if(watermark)$
+\AddToHook{shipout/background}{\put(0.5\paperwidth,-0.5\paperheight){\makebox(0,0){\rotatebox{50}{%
+  \color{black!8}\fontsize{100}{100}\selectfont\bfseries $watermark$}}}}
+$endif$
