@@ -7,6 +7,8 @@ Description: Two 'R Markdown' output formats for academic work: slides() for
     and outline are set by variables in the YAML header. Coloured maths,
     coloured blocks and styles for 'TikZ' diagrams are shared by both formats.
 License: MIT + file LICENSE
+URL: https://github.com/ielbadisy/sobre
+BugReports: https://github.com/ielbadisy/sobre/issues
 Encoding: UTF-8
 Imports: grDevices, rmarkdown, utils
 Suggests: knitr, survival, testthat (>= 3.0.0)

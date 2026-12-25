@@ -6,10 +6,8 @@ yours, the look is set by a few variables in the YAML header.
 
 ## Installation
 
-From the package folder:
-
 ``` r
-install.packages("sobre-package", repos = NULL, type = "source")
+remotes::install_github("ielbadisy/sobre")
 ```
 
 LuaLaTeX is needed (`tinytex::install_tinytex()` or TeX Live).
