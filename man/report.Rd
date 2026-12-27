@@ -37,7 +37,7 @@ quoted hexadecimal codes (\code{"#185FAF"}).
 \item{\code{maincolor}}{Links (\code{"#185FAF"}).}
 \item{\code{titlecolor}}{Title and headings (\code{"#1F1F1F"}).}
 \item{\code{blue}, \code{green}, \code{red}}{Colours of \verb{\\blue\{\}}, \verb{\\green\{\}}, \verb{\\red\{\}} and diagrams.}
-\item{\code{fontsize}, \code{papersize}, \code{margin}}{\verb{11pt}, \code{a4}, \verb{2.5cm}.}
+\item{\code{fontsize}, \code{papersize}, \code{margins}}{\verb{11pt}, \code{a4}, \verb{2.5cm}.}
 \item{\code{documentclass}}{A KOMA-Script class: \code{scrartcl}, or \code{scrreprt} for chapters.}
 \item{\code{logo}, \code{logoheight}}{Image above the title: a file, \code{cm6ri} or \code{um6ss}; height \verb{1.2cm}.}
 \item{\code{institute}}{Affiliation under the date.}

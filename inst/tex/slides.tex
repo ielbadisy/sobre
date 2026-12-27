@@ -1,12 +1,12 @@
 % Look of the slides
-$common()$
+$sobre-common.tex()$
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{headline}{}
 \AtBeginDocument{\logo{}} % pandoc puts the logo on every slide; ours is on the title page
 \setbeamersize{text margin left=1.4em, text margin right=1.4em}
 \setbeamercolor{structure}{fg=cmain}
-$if(footer)$
+$if(footline)$
 % Footer: author, short title, page (no footer on the title page, no number on backup slides)
 \setbeamertemplate{footline}{\ifnum\insertframenumber>1\vspace{0.8em}
   \hbox to \paperwidth{\scriptsize\color{cgray}\hspace{1.4em}\rlap{\insertshortauthor}\hfill{}$if(shorttitle)$$shorttitle$$else$\insertshorttitle$endif$\hfill{}

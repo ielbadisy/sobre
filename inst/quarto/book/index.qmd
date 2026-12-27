@@ -1,0 +1,7 @@
+# Preface {.unnumbered}
+
+Who the book is for, what the reader will be able to do at the end, and what they must know before.
+
+## How to read this book {.unnumbered}
+
+@sec-survival comes first; @sec-template can be copied to start a new chapter. The notation is in @sec-notation.

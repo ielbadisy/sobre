@@ -15,16 +15,16 @@ test_that("colours accept codes and names", {
 })
 
 test_that("the header overrides the defaults, false removes", {
-  v <- sobre:::vars(sobre:::SLIDES, list(title = "x", blue = "black", footer = FALSE))
+  v <- sobre:::vars(sobre:::SLIDES, list(title = "x", blue = "black", footline = FALSE))
   expect_true(all(c("blue=000000", "green=009900", "outline=true") %in% v))
-  expect_false(any(grepl("^(footer|title|logo)=", v)))
+  expect_false(any(grepl("^(footline|title|logo)=", v)))
   expect_true(any(grepl("logo=.*cm6ri.png$", sobre:::vars(sobre:::REPORT, list(logo = "cm6ri")))))
   expect_true("logo=my_logo.png" %in% sobre:::vars(sobre:::REPORT, list(logo = "my_logo.png")))
 })
 
 test_that("slides follow the header", {
   skip_on_cran()
-  a <- tex("slides"); b <- tex("slides", "maincolor: black", "outline: false", "footer: false", "shorttitle: R & D")
+  a <- tex("slides"); b <- tex("slides", "maincolor: black", "outline: false", "footline: false", "shorttitle: R & D")
   has(a, "{cmain}{HTML}{185FAF}"); has(a, "\\AtBeginSection"); has(a, "\\usefonttheme{serif}")
   has(b, "{cmain}{HTML}{000000}"); hasnt(b, "\\AtBeginSection"); has(b, "\\setbeamertemplate{footline}{}")
   has(tex("slides", "shorttitle: R & D"), "R \\& D")
@@ -32,7 +32,7 @@ test_that("slides follow the header", {
 
 test_that("reports follow the header", {
   skip_on_cran()
-  a <- tex("report"); b <- tex("report", "margin: 3cm", "linenumbers: true", "watermark: DRAFT", "footer: V1")
+  a <- tex("report"); b <- tex("report", "margins: 3cm", "linenumbers: true", "watermark: DRAFT", "footer: V1")
   has(a, "margin=2.5cm"); hasnt(a, "\\linenumbers"); has(a, "{scrartcl}")
   has(b, "margin=3cm"); has(b, "\\linenumbers"); has(b, "DRAFT"); has(b, "\\ifoot*{V1}")
 })

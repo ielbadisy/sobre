@@ -1,0 +1,35 @@
+title: Sober academic book
+author: Imad El Badisy
+version: 0.0.1
+quarto-required: ">=1.8.0"
+contributes:
+  formats:
+    pdf:
+      template: book.tex
+      template-partials: [sobre-common.tex]
+      filters:
+        - path: sobre.lua
+        - remarks.lua
+        - path: clean.lua
+          at: post-render
+      pdf-engine: lualatex
+      wrap: preserve
+      keep-tex: true
+      cite-method: natbib
+      highlight-style: none
+      code-block-bg: false
+      number-sections: true
+      toc: true
+      toc-depth: 2
+      top-level-division: chapter
+      fontsize: 10pt
+      paperwidth: 155mm
+      paperheight: 235mm
+      bibstyle: unsrtnat
+      maincolor: "185FAF"
+      titlecolor: "1F1F1F"
+      blue: "185FAF"
+      green: "009900"
+      red: "CC0000"
+      execute: {echo: true, warning: false, message: false}
+      knitr: {opts_chunk: {dev: cairo_pdf, fig.width: 4.8, fig.height: 3, fig.align: center, comment: ""}}

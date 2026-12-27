@@ -1,0 +1,122 @@
+# Kaplan-Meier estimator {#sec-survival}
+
+What proportion of patients is still alive after 100 days, when some of them left the study before?
+
+::: {.callout-note title="In this chapter"}
+- Why censored patients cannot simply be removed.
+- The Kaplan-Meier estimator, derived in @sec-km and programmed in @sec-km-r.
+- How to read and report a survival curve.
+:::
+
+## The idea {#sec-idea}
+
+A patient who is censored at day 80 was alive for 80 days: this is information. As @fig-idea shows, the estimator uses
+each patient for as long as they are followed.
+
+::: {#fig-idea}
+```{=latex}
+\begin{tikzpicture}[node distance=7mm]
+  \node[box] (risk) {At risk\\$n_j$ patients};
+  \node[bad, above right=2mm and 12mm of risk] (dead) {Death\\$d_j$};
+  \node[good, below right=2mm and 12mm of risk] (alive) {Alive\\$n_j - d_j$};
+  \node[hot, right=42mm of risk] (next) {Next time\\$n_{j+1}$ patients};
+  \draw[arr] (risk) -- (dead);
+  \draw[arr] (risk) -- (alive);
+  \draw[arr] (alive) -- (next);
+\end{tikzpicture}
+```
+
+One step of the estimator, at the event time $t_j$.
+:::
+
+## Estimator {#sec-km}
+
+::: {#def-survival}
+## Survival function
+
+For a survival time $T$, the survival function is $S(t) = P(T > t)$.
+:::
+
+Kaplan and Meier [@kaplan1958] estimate it by
+
+$$
+\green{\hat S(t)} = \prod_{t_j \le t}\left(1 - \frac{\red{d_j}}{\blue{n_j}}\right)
+$$ {#eq-km}
+
+where \red{$d_j$} is the number of events at time $t_j$ and \blue{$n_j$} the number of patients at risk just before.
+
+*In words:* to survive until $t$, a patient has to survive each event time before $t$.
+
+::: {#thm-ecdf}
+## No censoring
+
+Without censoring, $\hat S(t)$ is the proportion of patients with $T > t$.
+:::
+
+::: {.proof}
+Without censoring, $n_{j+1} = n_j - d_j$, so each factor of @eq-km is $n_{j+1}/n_j$. The product telescopes to the
+number of patients still at risk after $t$ divided by $n_1$, the number of patients.
+:::
+
+@alg-km computes the estimator in one pass over the event times.
+
+::: {#alg-km}
+1. Sort the distinct event times $t_1 < \dots < t_J$ and set $\hat S = 1$.
+2. For each $t_j \le t$: count \blue{$n_j$} and \red{$d_j$}, then multiply $\hat S$ by $1 - d_j / n_j$.
+3. Return $\hat S$.
+
+Kaplan-Meier estimate at time $t$.
+:::
+
+## In R {#sec-km-r}
+
+The function follows @alg-km line by line, and gives the same result as the `survival` package:
+
+```{r}
+#| label: km
+library(survival)
+km <- function(time, status, t) {
+  u <- sort(unique(time[status == 1 & time <= t]))
+  p <- vapply(u, function(s) sum(time == s & status == 1) / sum(time >= s), 0)
+  prod(1 - p)
+}
+fit <- survfit(Surv(time, status) ~ 1, veteran)
+c(ours = with(veteran, km(time, status, 100)),
+  survival = summary(fit, times = 100)$surv)
+```
+
+The two results agree. @fig-km shows the curve in each arm and @tbl-km the medians.
+
+```{r}
+#| label: fig-km
+#| fig-cap: "Survival by treatment arm."
+#| echo: false
+COL <- c("#185FAF", "#CC0000"); LAB <- c("Standard", "Test")
+fit <- survfit(Surv(time, status) ~ trt, veteran)
+par(mar = c(4, 4.2, .5, .5), las = 1, bty = "l", cex = .8)
+plot(fit, col = COL, lwd = 2, xlab = "Days since randomisation", ylab = "Survival probability")
+legend("topright", LAB, col = COL, lwd = 2, bty = "n")
+```
+
+```{r}
+#| label: tbl-km
+#| tbl-cap: "Patients, deaths and median survival in days."
+#| echo: false
+s <- summary(fit)$table
+knitr::kable(data.frame(LAB, s[, "records"], s[, "events"], s[, "median"]), booktabs = TRUE,
+  col.names = c("Arm", "Patients", "Deaths", "Median"), row.names = FALSE, align = "lrrr")
+```
+
+::: {.callout-warning title="Common mistake"}
+The end of the curve rests on few patients. Report the number at risk, and do not interpret the last steps.
+:::
+
+::: {.callout-tip title="Key points"}
+- Censored patients count in \blue{$n_j$} until they leave.
+- @eq-km is a product of conditional probabilities.
+:::
+
+## Exercises {.unnumbered}
+
+1. Compute $\hat S(t)$ by hand for the times 2, 3+, 5, 8+, 9, where + is a censored time.
+2. Change `km()` so that it returns the whole curve, and compare it with `survfit()`.
