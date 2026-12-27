@@ -1,0 +1,40 @@
+title: Sober academic slides and documents
+author: Imad El Badisy
+version: 0.0.1
+quarto-required: ">=1.8.0"
+contributes:
+  formats:
+    common:
+      csl: vancouver.csl
+      filters: [sobre.lua]
+      maincolor: "185FAF"
+      blue: "185FAF"
+      green: "009900"
+      red: "CC0000"
+      fontsize: 11pt
+      logoheight: 1.2cm
+      date-format: long
+      execute: {echo: false, warning: false, message: false}
+    beamer:
+      template-partials: [slides/before-title.tex, slides.tex, sobre-common.tex]
+      theme: default
+      fonttheme: serif
+      aspectratio: 169
+      slide-level: 2
+      section-titles: false
+      titlecolor: "1F6B3F"
+      footline: true
+      outline: true
+      knitr: {opts_chunk: {dev: cairo_pdf, fig.width: 8, fig.height: 3.7, fig.align: center}}
+    pdf:
+      template-partials: [report/before-title.tex, report.tex, sobre-common.tex]
+      documentclass: scrartcl
+      papersize: a4
+      margins: 2.5cm
+      number-sections: true
+      colorlinks: true
+      linkcolor: cmain
+      citecolor: cmain
+      urlcolor: cmain
+      titlecolor: "1F1F1F"
+      knitr: {opts_chunk: {dev: cairo_pdf, fig.width: 6.5, fig.height: 3.6, fig.align: center}}

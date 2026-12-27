@@ -21,7 +21,7 @@ output:
 # red: "#CC0000"
 # fontsize: 11pt
 # papersize: a4
-# margin: 2.5cm
+# margins: 2.5cm
 # documentclass: scrartcl      # scrreprt for chapters
 # linenumbers: true
 # watermark: DRAFT

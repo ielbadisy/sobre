@@ -1,9 +1,9 @@
 # Defaults of the YAML variables; those without a default are read by the style files in inst/tex
 COLORS <- list(maincolor = "185FAF", blue = "185FAF", green = "009900", red = "CC0000")
 SLIDES <- c(COLORS, list(titlecolor = "1F6B3F", fonttheme = "serif", aspectratio = 169, fontsize = "11pt",
-  logoheight = "1.2cm", footer = TRUE, outline = TRUE))
+  logoheight = "1.2cm", footline = TRUE, outline = TRUE))
 REPORT <- c(COLORS, list(titlecolor = "1F1F1F", documentclass = "scrartcl", papersize = "a4", fontsize = "11pt",
-  margin = "2.5cm", logoheight = "1.2cm", colorlinks = TRUE, linkcolor = "cmain",
+  margins = "2.5cm", logoheight = "1.2cm", colorlinks = TRUE, linkcolor = "cmain",
   citecolor = "cmain", urlcolor = "cmain"))
 CHUNK <- list(echo = FALSE, warning = FALSE, message = FALSE, comment = "", fig.align = "center")
 
@@ -64,7 +64,7 @@ style <- function(fmt, name, def) {
 #'   \item{`fontsize`, `aspectratio`}{`11pt` and `169`.}
 #'   \item{`logo`, `logoheight`}{Image on the title page: a file, `cm6ri` or `um6ss`; height `1.2cm`.}
 #'   \item{`shorttitle`}{Title in the footer (the title).}
-#'   \item{`footer`, `outline`}{`false` to remove the footer or the outline slides.}
+#'   \item{`footline`, `outline`}{`false` to remove the footer or the outline slides.}
 #'   \item{`outlinetitle`}{Title of the outline slides (`Outline`, or `Plan` with `lang: fr`).}
 #'   \item{`csl`}{Citation style (Vancouver).}
 #' }
@@ -96,7 +96,7 @@ slides <- function(slide_level = 2, fig_width = 8, fig_height = 3.7, latex_engin
 #'   \item{`maincolor`}{Links (`"#185FAF"`).}
 #'   \item{`titlecolor`}{Title and headings (`"#1F1F1F"`).}
 #'   \item{`blue`, `green`, `red`}{Colours of `\blue{}`, `\green{}`, `\red{}` and diagrams.}
-#'   \item{`fontsize`, `papersize`, `margin`}{`11pt`, `a4`, `2.5cm`.}
+#'   \item{`fontsize`, `papersize`, `margins`}{`11pt`, `a4`, `2.5cm`.}
 #'   \item{`documentclass`}{A KOMA-Script class: `scrartcl`, or `scrreprt` for chapters.}
 #'   \item{`logo`, `logoheight`}{Image above the title: a file, `cm6ri` or `um6ss`; height `1.2cm`.}
 #'   \item{`institute`}{Affiliation under the date.}
@@ -114,4 +114,39 @@ report <- function(number_sections = TRUE, fig_width = 6.5, fig_height = 3.6, la
                    dev = "cairo_pdf", ...) {
   rmarkdown::pdf_document(number_sections = number_sections, fig_width = fig_width, fig_height = fig_height,
     latex_engine = latex_engine, dev = dev, ...) |> style("report", REPORT)
+}
+
+#' New Quarto talk, document or book
+#'
+#' Creates a folder with an example `.qmd` file, its references and the `sobre` Quarto extension. The variables of
+#' the YAML header are those of [slides()] and [report()], with hexadecimal codes only for the colours.
+#' Run it again on the same folder to update the style: the text and the references are kept.
+#'
+#' `"book"` creates a Quarto book: `_quarto.yml`, which lists the chapters and the variables, `index.qmd` and a
+#' `chapters` folder. `quarto render` gives the PDF in `_book` and, next to `_quarto.yml`, the LaTeX file it was
+#' compiled from, cleaned of what Quarto adds.
+#'
+#' @param path Folder to create; the file takes its name, except in a book.
+#' @param type `"slides"`, `"report"` or `"book"`.
+#' @return The path of the `.qmd` file (`index.qmd` for a book), invisibly.
+#' @export
+#' @examples
+#' f <- newqmd(file.path(tempdir(), "talk"), "slides")
+#' list.files(dirname(f), recursive = TRUE)
+newqmd <- function(path, type = c("slides", "report", "book")) {
+  type <- match.arg(type)
+  pkg <- function(...) system.file(..., package = "sobre")
+  book <- type == "book"; name <- if (book) "sobre-book" else "sobre"
+  ext <- file.path(path, "_extensions", name)
+  qmd <- file.path(path, if (book) "index.qmd" else paste0(basename(path), ".qmd"))
+  dir.create(ext, recursive = TRUE, showWarnings = FALSE)
+  src <- c(list.files(pkg("quarto/_extensions", name), full.names = TRUE), if (book)
+    c(pkg("tex/sobre-common.tex"), pkg("quarto/_extensions/sobre/sobre.lua")) else
+    c(list.files(pkg("tex"), full.names = TRUE), pkg("csl/vancouver.csl"), pkg("logos")))
+  file.copy(src, ext, recursive = TRUE)
+  if (!book) file.copy(pkg("quarto", paste0(type, ".qmd")), qmd)
+  else if (!file.exists(file.path(path, "_quarto.yml"))) # deleted example chapters do not come back
+    file.copy(list.files(pkg("quarto/book"), full.names = TRUE), path, recursive = TRUE, overwrite = FALSE)
+  file.copy(pkg("rmarkdown/templates/report/skeleton/references.bib"), path)
+  invisible(qmd)
 }

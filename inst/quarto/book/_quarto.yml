@@ -1,0 +1,38 @@
+project:
+  type: book
+
+book:
+  title: "Title of the book"
+  subtitle: "Subtitle"
+  author: "Imad El Badisy"
+  date: today
+  date-format: YYYY
+  chapters:
+    - index.qmd
+    - part: "First part"
+      chapters:
+        - chapters/survival.qmd
+        - chapters/template.qmd
+  appendices:
+    - chapters/notation.qmd
+
+lang: en                         # fr for French
+bibliography: references.bib
+format: sobre-book-pdf
+
+crossref:
+  custom:                        # @alg-name for the algorithms
+    - {kind: float, key: alg, reference-prefix: Algorithm, caption-prefix: Algorithm, latex-env: algo, caption-location: top}
+
+# Variables: delete the first # to change the default
+# institute: "Affiliation"
+# maincolor: "#185FAF"           # links
+# titlecolor: "#1F1F1F"          # headings
+# blue: "#185FAF"                # \blue{}, diagrams
+# green: "#009900"
+# red: "#CC0000"
+# fontsize: 10pt
+# paperwidth: 155mm
+# paperheight: 235mm
+# fullwidth: true                # text almost to the edges of the page
+# bibstyle: unsrtnat             # any natbib style

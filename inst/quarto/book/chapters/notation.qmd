@@ -1,0 +1,8 @@
+# Notation {#sec-notation}
+
+| Symbol | Meaning |
+|:-------|:--------|
+| $T$    | Survival time |
+| $S(t)$ | Survival function |
+| $d_j$  | Events at time $t_j$ |
+| $n_j$  | Patients at risk just before $t_j$ |

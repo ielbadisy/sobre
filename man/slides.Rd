@@ -41,7 +41,7 @@ quoted hexadecimal codes (\code{"#185FAF"}).
 \item{\code{fontsize}, \code{aspectratio}}{\verb{11pt} and \code{169}.}
 \item{\code{logo}, \code{logoheight}}{Image on the title page: a file, \code{cm6ri} or \code{um6ss}; height \verb{1.2cm}.}
 \item{\code{shorttitle}}{Title in the footer (the title).}
-\item{\code{footer}, \code{outline}}{\code{false} to remove the footer or the outline slides.}
+\item{\code{footline}, \code{outline}}{\code{false} to remove the footer or the outline slides.}
 \item{\code{outlinetitle}}{Title of the outline slides (\code{Outline}, or \code{Plan} with \code{lang: fr}).}
 \item{\code{csl}}{Citation style (Vancouver).}
 }

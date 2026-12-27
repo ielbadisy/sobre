@@ -1,0 +1,124 @@
+\documentclass[fontsize=$fontsize$, open=right, numbers=noenddot, chapterprefix=true, bibliography=totoc]{scrbook}
+
+% Page, fonts, language
+\usepackage[paperwidth=$paperwidth$, paperheight=$paperheight$,
+  $if(fullwidth)$inner=14mm, outer=12mm$else$inner=20mm, outer=19mm$endif$, top=23mm, bottom=24mm, headsep=7mm, footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmainfont{NewCM10-Regular.otf}[BoldFont=NewCM10-Bold.otf, ItalicFont=NewCM10-Italic.otf,
+  BoldItalicFont=NewCM10-BoldItalic.otf]
+\setmathfont{NewCMMath-Regular.otf}
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf, Scale=MatchLowercase]
+\usepackage[$if(babel-lang)$$babel-lang$$else$english$endif$]{babel}
+\usepackage{microtype,graphicx,longtable,array,calc,float,caption,subcaption,enumitem,fvextra,listings}
+\usepackage[numbers,sort&compress]{natbib}
+$sobre-common.tex()$
+
+% Headings and running heads
+\setkomafont{disposition}{\normalfont\bfseries\color{ctitle}}
+\setkomafont{chapter}{\huge}
+\setkomafont{chapterprefix}{\Large}
+\setkomafont{part}{\Huge}
+\setkomafont{section}{\Large}
+\setkomafont{subsection}{\large}
+\renewcommand*{\chapterformat}{\chapapp~\thechapter}
+\renewcommand*{\chapterlineswithprefixformat}[3]{#2\par\nobreak\vspace{16pt}#3\par}
+\RedeclareSectionCommand[beforeskip=40pt, afterindent=false, afterskip=40pt]{chapter}
+\RedeclareSectionCommand[beforeskip=24pt plus 6pt minus 2pt, afterindent=false, afterskip=12pt plus 2pt]{section}
+\RedeclareSectionCommand[beforeskip=18pt plus 4pt minus 2pt, afterindent=false, afterskip=8pt plus 1pt]{subsection}
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\small}
+\setkomafont{pagenumber}{\normalfont\small}
+\renewcommand*{\chaptermarkformat}{\thechapter\enskip}
+\renewcommand*{\sectionmarkformat}{\thesection\enskip}
+\lehead{\pagemark\hspace{2em}\leftmark}
+\rohead{\rightmark\hspace{2em}\pagemark}
+\cfoot[\pagemark]{}
+
+% Figures no wider than the text, captions, lists, paragraphs
+\makeatletter
+\setkeys{Gin}{width=\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\makeatother
+\captionsetup{font=small, labelfont=bf}
+\captionsetup[table]{position=top, skip=6pt}
+\renewcommand{\arraystretch}{1.15}
+% Space around lists as in the book class, around theorems, proofs and floats a little more
+\setlength{\intextsep}{18pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{22pt plus 4pt minus 2pt}
+\newlength{\blockskip}
+\setlength{\blockskip}{12pt plus 3pt minus 2pt}
+\makeatletter
+\def\thm@space@setup{\thm@preskip=\blockskip \thm@postskip=\blockskip}
+\makeatother
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+
+% Code: rcode = R, code = other languages, routput = results
+\lstset{basicstyle=\ttfamily\fontsize{8.5}{11.5}\selectfont, columns=fullflexible, keepspaces, breaklines, showstringspaces=false, upquote,
+  xleftmargin=1.5em, aboveskip=\blockskip,
+  belowskip=0pt, commentstyle=\color{black!55}\itshape, stringstyle=}
+\lstdefinelanguage{Rcode}{alsoletter={._}, sensitive, morecomment=[l]\#, morestring=[b]", morestring=[b]',
+  morekeywords={function,if,else,for,while,repeat,return,next,break,in,TRUE,FALSE,NULL,NA,library}}
+\lstnewenvironment{rcode}{\lstset{language=Rcode, keywordstyle=\bfseries}}{}
+\lstnewenvironment{code}{}{}
+\DefineVerbatimEnvironment{routput}{Verbatim}{fontsize=\fontsize{8.5}{11.5}\selectfont, breaklines, xleftmargin=1.5em, formatcom=\color{cgray}}
+
+% Results stay close to their code: the space after code is added here, where routput can take it back
+\AfterEndEnvironment{rcode}{\par\addvspace{\blockskip}}
+\AfterEndEnvironment{code}{\par\addvspace{\blockskip}}
+\BeforeBeginEnvironment{routput}{\par\ifdim\lastskip>0pt \vspace{-\lastskip}\fi}
+
+% Remarks, set like a theorem: \begin{note}{Title}; a list is never separated from the title
+\makeatletter
+\newenvironment{sobreremark}[1]{\par\addvspace{\blockskip}\noindent\@beginparpenalty=10000
+  \ifblank{#1}{}{\textbf{#1.}\enskip}\ignorespaces}{\par\addvspace{\blockskip}}
+\makeatother
+\newenvironment{note}[1]{\begin{sobreremark}{#1}}{\end{sobreremark}}
+\newenvironment{tip}[1]{\begin{sobreremark}{#1}}{\end{sobreremark}}
+\newenvironment{warning}[1]{\begin{sobreremark}{#1}}{\end{sobreremark}}
+\newenvironment{important}[1]{\begin{sobreremark}{#1}}{\end{sobreremark}}
+\newenvironment{caution}[1]{\begin{sobreremark}{#1}}{\end{sobreremark}}
+
+% Floats: figures and tables near their text (never at the bottom, where they can cover a long table),
+% algorithms and listings exactly at their place
+\floatplacement{figure}{!htp}
+\floatplacement{table}{!htp}
+\floatstyle{ruled}
+\newfloat{algo}{H}{loa}[chapter]
+\newfloat{codelisting}{H}{lop}[chapter]
+\captionsetup[algo]{style=ruled, labelfont=bf}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks, linkcolor=cmain, citecolor=cmain, urlcolor=cmain, pdftitle={$title-meta$}, pdfauthor={$author-meta$}}
+$names$
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+\title{$title$}
+$if(subtitle)$
+\subtitle{$subtitle$}
+$endif$
+\author{$for(by-author)$$by-author.name.literal$$sep$ \and $endfor$}
+\date{$date$}
+$if(institute)$
+\publishers{\normalsize $for(institute)$$institute$$sep$\\$endfor$}
+$endif$
+
+\begin{document}
+\frontmatter
+\maketitle
+$if(toc)$
+\setcounter{tocdepth}{$toc-depth$}
+{\hypersetup{linkcolor=black}\tableofcontents}
+$endif$
+
+$body$
+
+$if(bibliography)$
+\bibliographystyle{$bibstyle$}
+\bibliography{$for(bibliography)$$bibliography$$sep$,$endfor$}
+$endif$
+
+\end{document}

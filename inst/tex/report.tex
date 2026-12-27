@@ -1,5 +1,5 @@
 % Look of the document
-$common()$
+$sobre-common.tex()$
 
 $if(linenumbers)$
 \PassOptionsToPackage{mathlines}{lineno} % loaded by fvextra
@@ -7,7 +7,8 @@ $endif$
 \usepackage{microtype,fvextra,graphicx}
 \fvset{breaklines=true} % long code lines wrap instead of leaving the page
 $if(geometry)$$else$
-\AtBeginDocument{\geometry{margin=$margin$}}
+\usepackage{geometry}
+\geometry{margin=$margins$}
 $endif$
 \addtokomafont{disposition}{\rmfamily\color{ctitle}}
 \KOMAoptions{captions=tableheading}

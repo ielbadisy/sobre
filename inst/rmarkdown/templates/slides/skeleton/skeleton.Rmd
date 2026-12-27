@@ -19,7 +19,7 @@ logo: cm6ri                    # um6ss, a file, or delete the line for no logo
 # fonttheme: serif             # default for sans serif
 # fontsize: 11pt
 # aspectratio: 169             # 43 for old projectors
-# footer: true
+# footline: true
 # outline: true                # outline before each section
 # outlinetitle: "Outline"
 # csl: other-style.csl         # Vancouver by default

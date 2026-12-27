@@ -1,0 +1,41 @@
+# Title of the chapter {#sec-template}
+
+The question this chapter answers, in one or two sentences.
+
+::: {.callout-note title="In this chapter"}
+- What the reader will understand.
+- What the reader will be able to do.
+:::
+
+## The idea
+
+A small example or a diagram, before any formula.
+
+## Method
+
+Notation, model and assumptions, then the derivation, step by step.
+
+## In R
+
+The method from scratch, then with a package:
+
+```r
+fit <- method(y ~ x, data)
+```
+
+## In practice
+
+What to report, and how to read it. See also @sec-survival.
+
+::: {.callout-warning title="Common mistake"}
+One mistake, and how to avoid it.
+:::
+
+::: {.callout-tip title="Key points"}
+- Two or three sentences to remember.
+:::
+
+## Exercises {.unnumbered}
+
+1. One exercise on the maths.
+2. One exercise in R.
